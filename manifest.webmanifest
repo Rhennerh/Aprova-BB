@@ -1,0 +1,17 @@
+{
+  "name": "BB Aprovação 90 Dias",
+  "short_name": "BB Aprovação",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#082b55",
+  "description": "Controle seu cronograma de 90 dias para o concurso do Banco do Brasil.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

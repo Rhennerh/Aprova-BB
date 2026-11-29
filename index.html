@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#082b55">
+<meta name="description" content="Acompanhe seus 90 dias de preparação para o concurso do Banco do Brasil.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>BB Aprovação 90 Dias</title>
+<style>
+:root{--navy:#082b55;--blue:#064b91;--gold:#f2c94c;--bg:#f3f6fb;--ink:#17243a;--muted:#66758b;--line:#e1e7f0;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),#0b4b83);color:#fff;padding:20px 17px 25px;border-bottom:4px solid var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:20px;font-weight:850;letter-spacing:.2px}.tag{font-size:11px;border:1px solid #ffffff66;padding:6px 9px;border-radius:30px;color:#ffe58c}
+header p{margin:9px 0 0;color:#d6e5f5;font-size:13px}.wrap{max-width:900px;margin:auto;padding:15px 14px 90px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-7px}.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #102b4d0a}
+.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;color:var(--navy);margin-top:3px}
+.progressbox{margin-top:13px}.bar{height:10px;background:#e8edf4;border-radius:20px;overflow:hidden}.bar span{height:100%;display:block;background:linear-gradient(90deg,#d7a900,var(--gold));width:0%;transition:width .2s}
+.tabs{display:flex;gap:7px;overflow:auto;padding:15px 0 10px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 13px;border-radius:25px;font-weight:700}
+.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+h2{font-size:18px;margin:5px 0 12px;color:var(--navy)}h3{font-size:15px;margin:0 0 8px}
+.panel{margin:10px 0}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+button,.btn{cursor:pointer;font:inherit}.primary{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:750}.gold{background:var(--gold);color:#18253a;border:0;border-radius:10px;padding:11px 14px;font-weight:800}.soft{background:#edf3fa;color:var(--navy);border:1px solid #d8e4f2;border-radius:10px;padding:9px 12px;font-weight:700}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d5deea;border-radius:10px;font:inherit;background:#fff;color:var(--ink);margin:5px 0 10px}
+label{font-size:12px;font-weight:750;color:#40516a;display:block;margin-top:8px}
+.day{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.check{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}.daymain{flex:1}.daytitle{font-weight:750;font-size:13px}.daydesc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.subject{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}.subject:last-child{border:0}.pill{font-size:11px;border-radius:20px;background:#fff4c8;color:#6a5100;padding:5px 8px}
+.hidden{display:none!important}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smallbtn{padding:7px 9px;font-size:12px}.timer{font-size:34px;font-weight:850;color:var(--navy);text-align:center;padding:10px}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav.bottom button{border:0;background:none;color:#607087;font-size:11px;font-weight:700;display:grid;gap:3px;justify-items:center}nav.bottom button.active{color:var(--blue)}nav.bottom b{font-size:19px}
+.note{background:#fff8df;border:1px solid #f0df9d;border-radius:12px;padding:11px;font-size:12px;line-height:1.45;color:#66521a}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}.wrap{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">◆ BB Aprovação <span style="color:#f2c94c">90 Dias</span></div><div class="tag">SEU PAINEL DE ESTUDOS</div></div>
+ <p>Organize sua preparação para Escriturário – Agente Comercial.</p>
+</header>
+<main class="wrap">
+ <section class="cards">
+  <div class="card metric"><small>Progresso do plano</small><strong id="percent">0%</strong><div class="progressbox"><div class="bar"><span id="mainbar"></span></div></div></div>
+  <div class="card metric"><small>Dias concluídos</small><strong id="daysDone">0/90</strong></div>
+  <div class="card metric"><small>Horas estudadas</small><strong id="hoursDone">0h</strong></div>
+  <div class="card metric"><small>Questões resolvidas</small><strong id="questionsDone">0</strong></div>
+ </section>
+ <div class="tabs" id="tabs">
+  <button class="active" data-tab="home">Visão geral</button><button data-tab="plan">Cronograma</button><button data-tab="log">Registrar estudo</button><button data-tab="stats">Desempenho</button>
+ </div>
+ <section id="home" class="tabcontent">
+  <div class="panel">
+   <div class="row"><h2>Seu próximo estudo</h2><span class="pill" id="phase">Mês 1 · Fundamentos</span></div>
+   <div id="nextDay"></div>
+   <button class="primary" style="width:100%;margin-top:10px" onclick="go('plan')">Abrir cronograma de 90 dias</button>
+  </div>
+  <div class="panel">
+   <h2>Metas de hoje</h2>
+   <div class="row"><span>Estudar 6 horas</span><b id="todayHours">0/6h</b></div><div class="bar"><span id="todaybar"></span></div>
+   <div class="row" style="margin-top:12px"><span>Resolver 30 questões</span><b id="todayQs">0/30</b></div><div class="bar"><span id="todayqbar"></span></div>
+   <p class="muted">As metas são editáveis na área “Registrar estudo”.</p>
+  </div>
+  <div class="note">Importante: este aplicativo organiza seus estudos e salva os registros neste dispositivo. O conteúdo do próximo edital poderá mudar; confira sempre o edital oficial quando publicado.</div>
+ </section>
+ <section id="plan" class="tabcontent hidden">
+  <div class="panel">
+   <div class="row"><h2>Cronograma dos 90 dias</h2><select id="filterMonth" style="width:auto;margin:0" onchange="renderPlan()"><option value="all">Todos</option><option value="1">Dias 1–30</option><option value="2">Dias 31–60</option><option value="3">Dias 61–90</option></select></div>
+   <p class="muted">Marque cada dia quando concluir os estudos e as atividades previstas.</p>
+   <div id="planList"></div>
+  </div>
+ </section>
+ <section id="log" class="tabcontent hidden">
+  <div class="panel">
+   <h2>Registrar sessão de estudo</h2>
+   <label>Data</label><input type="date" id="logDate">
+   <label>Disciplina</label><select id="subject"><option>Português</option><option>Matemática</option><option>Matemática Financeira</option><option>Conhecimentos Bancários</option><option>Informática</option><option>Vendas e Negociação</option><option>Inglês</option><option>Atualidades do Mercado Financeiro</option><option>Redação</option></select>
+   <div class="grid2"><div><label>Horas estudadas</label><input type="number" min="0" max="12" step=".25" id="hours" placeholder="Ex.: 1.5"></div><div><label>Questões resolvidas</label><input type="number" min="0" id="qs" placeholder="Ex.: 20"></div></div>
+   <div class="grid2"><div><label>Acertos</label><input type="number" min="0" id="hits" placeholder="Ex.: 15"></div><div><label>Minutos de revisão</label><input type="number" min="0" id="review" placeholder="Ex.: 20"></div></div>
+   <label>Assunto estudado / observações</label><textarea id="notes" rows="3" placeholder="O que aprendeu? Quais foram suas dificuldades?"></textarea>
+   <button class="primary" style="width:100%" onclick="saveLog()">Salvar registro</button>
+  </div>
+  <div class="panel"><h2>Temporizador de estudo</h2><div class="timer" id="timer">00:00:00</div><div class="grid2"><button class="primary" onclick="startTimer()">Iniciar</button><button class="soft" onclick="stopTimer()">Pausar / zerar</button></div><p class="muted">Use o temporizador como apoio. Ao terminar, registre as horas no formulário acima.</p></div>
+  <div class="panel"><h2>Últimos registros</h2><div id="recentLogs" class="muted">Nenhum registro ainda.</div></div>
+ </section>
+ <section id="stats" class="tabcontent hidden">
+  <div class="panel"><h2>Desempenho por disciplina</h2><div id="subjectStats"></div></div>
+  <div class="panel"><h2>Histórico recente</h2><div id="history"></div></div>
+  <div class="panel"><h2>Backup dos seus dados</h2><p class="muted">Exporte uma cópia para guardar ou importar em outro navegador.</p><div class="grid2"><button class="primary" onclick="exportData()">Exportar backup</button><button class="soft" onclick="document.getElementById('importFile').click()">Importar backup</button></div><input type="file" id="importFile" accept="application/json" class="hidden" onchange="importData(event)"><button class="soft" style="width:100%;margin-top:8px" onclick="resetData()">Apagar todos os dados</button></div>
+ </section>
+ <footer>BB Aprovação 90 Dias · Controle pessoal de estudos</footer>
+</main>
+<nav class="bottom"><button class="active" data-tab="home"><b>⌂</b>Início</button><button data-tab="plan"><b>▦</b>Plano</button><button data-tab="log"><b>＋</b>Registrar</button><button data-tab="stats"><b>▤</b>Progresso</button></nav>
+<script>
+const topics = [
+"Português: interpretação de textos. Matemática: operações básicas. Informática: introdução à informática.",
+"Português: tipos e gêneros textuais. Matemática: números inteiros. Bancários: o que é um banco.",
+"Português: substantivos e adjetivos. Matemática: frações. Informática: hardware e software.",
+"Português: verbos. Matemática: números decimais. Bancários: funções dos bancos.",
+"Português: pronomes. Matemática: operações com frações. Vendas: atendimento ao cliente.",
+"Inglês: vocabulário básico e leitura. Atualidades: bancos digitais. Revisão e 30 questões.",
+"Revisão dos seis dias anteriores, 40 questões e correção dos erros.",
+"Português: ortografia. Matemática: múltiplos e divisores. Informática: Windows.",
+"Português: acentuação. Matemática: MMC e MDC. Bancários: Sistema Financeiro Nacional.",
+"Português: pontuação. Matemática: razão e proporção. Informática: arquivos e pastas.",
+"Português: sujeito e predicado. Matemática: regra de três simples. Vendas: comunicação.",
+"Português: classes gramaticais. Matemática: regra de três composta. Bancários: Banco Central.",
+"Inglês: interpretação de textos curtos. Atualidades: fintechs e startups. 40 questões.",
+"Revisão geral e simulado de 40 questões. Correção comentada.",
+"Matemática: porcentagem. Bancários: órgãos normativos do SFN.",
+"Matemática: aumentos e descontos percentuais. Português: concordância verbal.",
+"Matemática: problemas de contagem. Bancários: mercado monetário.",
+"Matemática Financeira: capital, juros e montante. Informática: internet e intranet.",
+"Matemática Financeira: juros simples. Vendas: comportamento do consumidor.",
+"Atualidades: PIX e meios de pagamento. Inglês: vocabulário financeiro. 40 questões.",
+"Revisão de porcentagem, juros simples e bancários. Simulado de 50 questões.",
+"Português: concordância nominal. Matemática: lógica proposicional.",
+"Português: regência verbal. Matemática Financeira: juros compostos.",
+"Informática: Word e edição de textos. Bancários: mercado de crédito.",
+"Informática: Excel básico. Vendas: técnicas de negociação.",
+"Bancários: produtos e serviços bancários. Português: crase.",
+"Atualidades: Open Finance e bancos digitais. Inglês: compreensão textual.",
+"Revisão do mês e simulado de 70 questões.",
+"Revisar assuntos com maior número de erros. Resolver 50 questões.",
+"Refazer questões erradas, revisar o caderno de erros e avaliar as sete disciplinas.",
+"Português: sintaxe do período. Matemática: conjuntos.",
+"Matemática: funções e gráficos. Bancários: mercado de capitais.",
+"Matemática Financeira: taxas de juros. Informática: Excel e fórmulas básicas.",
+"Bancários: mercado cambial. Vendas: marketing e segmentação.",
+"Informática: PowerPoint e produtividade. Português: colocação pronominal.",
+"Inglês: interpretação. Atualidades: blockchain e criptoativos. 50 questões.",
+"Revisão semanal e simulado de 70 questões.",
+"Bancários: política monetária e Selic.",
+"Bancários: produtos de crédito. Matemática: sistemas lineares.",
+"Matemática Financeira: fluxo de caixa. Informática: redes de computadores.",
+"Português: concordância, regência e crase.",
+"Vendas: experiência do cliente e qualidade no atendimento.",
+"Atualidades: pagamentos digitais. Inglês: vocabulário e gramática básica.",
+"Revisão e simulado de 70 questões.",
+"Bancários: poupança, investimentos e fundos.",
+"Bancários: seguros, consórcios e previdência.",
+"Informática: segurança da informação.",
+"Matemática: sequências, PA e PG.",
+"Vendas: estratégias de vendas e pós-venda.",
+"Matemática Financeira: sistemas Price e SAC. Atualidades: transformação digital.",
+"Revisão e simulado de 70 questões.",
+"Bancários: lavagem de dinheiro e prevenção.",
+"Bancários: sigilo bancário e LGPD.",
+"Informática: computação em nuvem e ferramentas colaborativas.",
+"Português: interpretação avançada e reescrita.",
+"Vendas: ética, relacionamento e atendimento inclusivo.",
+"Inglês: interpretação. Atualidades: tendências financeiras.",
+"Simulado de 70 questões em tempo controlado.",
+"Correção do simulado e estudo dos erros.",
+"Revisão geral dos dois primeiros meses e avaliação de desempenho.",
+"Português: interpretação e pontuação. 30 questões.",
+"Matemática: porcentagem, proporção e lógica. 30 questões.",
+"Bancários: Sistema Financeiro Nacional e política monetária.",
+"Informática: Excel, internet e segurança.",
+"Vendas: negociação, marketing e experiência do cliente.",
+"Matemática Financeira: juros simples e compostos.",
+"Simulado completo de 70 questões e correção.",
+"Português: gramática e interpretação.",
+"Matemática: funções, sequências e conjuntos.",
+"Bancários: produtos, serviços e crédito.",
+"Informática: redes, sistemas e ferramentas digitais.",
+"Vendas: atendimento, ética e relacionamento.",
+"Inglês e Atualidades: revisão geral.",
+"Simulado completo de 70 questões.",
+"Matemática Financeira: revisão completa.",
+"Bancários: câmbio, mercado de capitais e garantias.",
+"Português: revisão dos principais erros.",
+"Informática: revisão dos principais erros.",
+"Vendas: revisão de todos os assuntos.",
+"Atualidades e Inglês: questões e revisão.",
+"Simulado completo de 70 questões e correção.",
+"Português: questões Cesgranrio.",
+"Matemática e Matemática Financeira: questões Cesgranrio.",
+"Bancários: revisão de legislação e conceitos.",
+"Informática: revisão geral.",
+"Vendas e Negociação: revisão geral.",
+"Inglês e Atualidades: revisão e questões.",
+"Simulado completo em condições de prova.",
+"Corrigir o último simulado, revisar erros e reforçar assuntos de menor desempenho.",
+"Revisão leve, fórmulas, conceitos bancários, interpretação e descanso adequado."
+];
+const subjects=["Português","Matemática","Matemática Financeira","Conhecimentos Bancários","Informática","Vendas e Negociação","Inglês","Atualidades do Mercado Financeiro","Redação"];
+const KEY="bb_aprovacao_90_v1";
+let data={completed:[],logs:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved)data={...data,...saved}}catch(e){}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(tab){document.querySelectorAll(".tabcontent").forEach(x=>x.classList.toggle("hidden",x.id!==tab));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));if(tab==="plan")renderPlan();if(tab==="stats")renderStats();if(tab==="log")renderLogs();window.scrollTo(0,0)}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+function totals(){let hours=data.logs.reduce((a,x)=>a+(+x.hours||0),0),qs=data.logs.reduce((a,x)=>a+(+x.qs||0),0);return {hours,qs}}
+function renderHome(){let n=data.completed.length,pc=Math.round(n/90*100),t=totals();document.getElementById("percent").textContent=pc+"%";document.getElementById("mainbar").style.width=pc+"%";document.getElementById("daysDone").textContent=n+"/90";document.getElementById("hoursDone").textContent=t.hours.toFixed(1).replace(".0","")+"h";document.getElementById("questionsDone").textContent=t.qs;
+let next=Array.from({length:90},(_,i)=>i+1).find(x=>!data.completed.includes(x));let box=document.getElementById("nextDay");if(!next){box.innerHTML="<b>Parabéns! Você concluiu os 90 dias.</b>"}else{box.innerHTML=`<div class="muted">DIA ${next} · ${next<=30?"MÊS 1":next<=60?"MÊS 2":"MÊS 3"}</div><div style="font-weight:800;margin:5px 0">${esc(topics[next-1])}</div><div class="muted">Conclua o conteúdo, pratique questões e registre seu estudo.</div>`}
+document.getElementById("phase").textContent=n<30?"Mês 1 · Fundamentos":n<60?"Mês 2 · Aprofundamento":n<90?"Mês 3 · Reta final":"Plano concluído";
+let today=new Date().toISOString().slice(0,10),todayLogs=data.logs.filter(x=>x.date===today),th=todayLogs.reduce((a,x)=>a+(+x.hours||0),0),tq=todayLogs.reduce((a,x)=>a+(+x.qs||0),0);document.getElementById("todayHours").textContent=th+"/6h";document.getElementById("todaybar").style.width=Math.min(100,th/6*100)+"%";document.getElementById("todayQs").textContent=tq+"/30";document.getElementById("todayqbar").style.width=Math.min(100,tq/30*100)+"%"}
+function renderPlan(){let f=document.getElementById("filterMonth").value;let list=document.getElementById("planList");list.innerHTML="";topics.forEach((topic,i)=>{let d=i+1,m=d<=30?1:d<=60?2:3;if(f!=="all"&&+f!==m)return;let el=document.createElement("div");el.className="day";el.innerHTML=`<input class="check" type="checkbox" ${data.completed.includes(d)?"checked":""} aria-label="Concluir dia ${d}"><div class="daymain"><div class="daytitle">Dia ${d} <span class="pill">${m===1?"Fundamentos":m===2?"Aprofundamento":"Reta final"}</span></div><div class="daydesc">${esc(topic)}</div></div>`;el.querySelector("input").addEventListener("change",e=>{data.completed=e.target.checked?[...data.completed,d]:data.completed.filter(x=>x!==d);persist()});list.appendChild(el)})}
+function saveLog(){let date=document.getElementById("logDate").value||new Date().toISOString().slice(0,10),hours=+document.getElementById("hours").value||0,qs=+document.getElementById("qs").value||0,hits=+document.getElementById("hits").value||0;if(hours<0||qs<0||hits<0||hits>qs){alert("Confira os valores. Os acertos não podem superar as questões.");return}data.logs.unshift({date,subject:document.getElementById("subject").value,hours,qs,hits,review:+document.getElementById("review").value||0,notes:document.getElementById("notes").value});persist();["hours","qs","hits","review","notes"].forEach(id=>document.getElementById(id).value="");alert("Registro salvo!");}
+function renderLogs(){let el=document.getElementById("recentLogs");el.innerHTML=data.logs.slice(0,8).map(x=>`<div class="day"><div class="daymain"><b>${esc(x.subject)}</b><div class="daydesc">${esc(x.date)} · ${x.hours}h · ${x.qs} questões · ${x.hits} acertos${x.notes?"<br>"+esc(x.notes):""}</div></div></div>`).join("")||"Nenhum registro ainda."}
+function renderStats(){let el=document.getElementById("subjectStats");el.innerHTML=subjects.map(s=>{let a=data.logs.filter(x=>x.subject===s),q=a.reduce((n,x)=>n+(+x.qs||0),0),h=a.reduce((n,x)=>n+(+x.hits||0),0),p=q?Math.round(h/q*100):0;return `<div class="subject"><div><b>${esc(s)}</b><div class="muted">${q} questões · ${h} acertos</div><div class="bar" style="width:190px;margin-top:6px"><span style="width:${p}%"></span></div></div><b>${p}%</b></div>`}).join("");document.getElementById("history").innerHTML=data.logs.slice(0,12).map(x=>`<div class="day"><div class="daymain"><b>${esc(x.date)} · ${esc(x.subject)}</b><div class="daydesc">${x.hours}h · ${x.hits}/${x.qs} acertos · revisão ${x.review} min</div></div></div>`).join("")||"<span class='muted'>Seu histórico aparecerá aqui.</span>"}
+function renderAll(){renderHome();renderPlan();renderLogs();if(!document.getElementById("stats").classList.contains("hidden"))renderStats()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bb-aprovacao-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.completed)||!Array.isArray(x.logs))throw Error();data=x;persist();alert("Backup importado.")}catch(err){alert("Arquivo de backup inválido.")}};r.readAsText(file)}
+function resetData(){if(confirm("Tem certeza de que deseja apagar todo o seu progresso? Exporte um backup antes, se necessário.")){data={completed:[],logs:[]};persist()}}
+let timerInt=null,seconds=0;function timerDraw(){let h=String(Math.floor(seconds/3600)).padStart(2,"0"),m=String(Math.floor(seconds%3600/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");document.getElementById("timer").textContent=`${h}:${m}:${s}`}
+function startTimer(){if(timerInt)return;timerInt=setInterval(()=>{seconds++;timerDraw()},1000)}
+function stopTimer(){clearInterval(timerInt);timerInt=null;seconds=0;timerDraw()}
+document.getElementById("logDate").value=new Date().toISOString().slice(0,10);
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+renderAll();
+</script>
+</body></html>
